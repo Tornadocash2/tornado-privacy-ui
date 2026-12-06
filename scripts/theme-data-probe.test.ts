@@ -23,10 +23,14 @@ test('light and dark expose the same complete token contracts', () => {
   // @ts-expect-error Font aliases are case-sensitive.
   expect(ThemeAccess.font('semibold')).toBeUndefined();
 });
-test('current visual anchors remain unchanged', () => {
+test('approved dark surfaces and unchanged light/control anchors', () => {
   expect(Colors.light.background).toBe('#FAFAF9');
-  expect(Colors.dark.background).toBe('#181818');
-  expect(Colors.dark.cardBackground).toBe('#212121');
+  expect(Colors.dark.background).toBe('#0B0E11');
+  expect(Colors.dark.backgroundSecondary).toBe('#14191E');
+  expect(Colors.dark.cardBackground).toBe('#14191E');
+  expect(Colors.dark.warning).toBe('#FFD600');
+  expect(Colors.dark.danger).toBe('#E08D85');
+  expect(Colors.dark.success).toBe('#65DC45');
   expect(Colors.light.buttonPrimary).toBe('#161616');
   expect(Colors.dark.buttonPrimary).toBe('#FFFFFF');
   expect(FontFaces.sans).toBe('Geist_400Regular');

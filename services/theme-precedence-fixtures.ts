@@ -6,14 +6,14 @@ export interface ThemePrecedenceFixture {
 }
 export const THEME_PRECEDENCE_FIXTURES: ThemePrecedenceFixture[] = [
   {
-    "name": "system light",
+    "name": "new visitor defaults to dark even on a light OS",
     "search": "",
     "systemDark": false,
-    "expected": "light",
+    "expected": "dark",
     "expectedStored": {}
   },
   {
-    "name": "system dark",
+    "name": "new visitor defaults to dark on a dark OS",
     "search": "",
     "systemDark": true,
     "expected": "dark",
@@ -41,7 +41,7 @@ export const THEME_PRECEDENCE_FIXTURES: ThemePrecedenceFixture[] = [
     "expected": "dark"
   },
   {
-    "name": "saved preference beats system",
+    "name": "saved light preference beats dark default",
     "search": "",
     "stored": {
       "ppv2_theme_preference": "light"
@@ -50,7 +50,7 @@ export const THEME_PRECEDENCE_FIXTURES: ThemePrecedenceFixture[] = [
     "expected": "light"
   },
   {
-    "name": "invalid saved preference uses system",
+    "name": "invalid saved preference uses dark default",
     "search": "",
     "stored": {
       "ppv2_theme_preference": "blue"
@@ -73,7 +73,7 @@ export const THEME_PRECEDENCE_FIXTURES: ThemePrecedenceFixture[] = [
     "expected": "dark"
   },
   {
-    "name": "broken storage uses system",
+    "name": "broken storage uses dark default",
     "search": "",
     "storageThrows": "all",
     "systemDark": true,

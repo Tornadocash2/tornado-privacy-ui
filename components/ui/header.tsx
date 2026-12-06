@@ -20,7 +20,8 @@ import { ACTIVE_DEPLOYMENTS, ACTIVE_DEPLOYMENTS_BY_CHAIN } from '@/config/enviro
 import { ACTIVE_APP_ENVIRONMENT, IS_STAGING_ONLY_HOST, applyAppEnvironment } from '@/config/app-environment';
 import apiClient from '@/services/api-client';
 import { useTheme } from '@/components/theme-provider';
-import { Logo } from './logo';
+import { TornadoBrandMark } from './tornado-brand-mark';
+import { TORNADO_BRAND } from '@/config/tornado-brand';
 import { TestnetLabel } from './testnet-label';
 import { STAGING_MAINNET_OPT_IN } from '@/config/staging-mainnet';
 import { HEADER_CONTROL_FACE } from './navbar-segment-styles';
@@ -217,6 +218,9 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
     menuActive,
   );
   const visibleNavItems = width < 440 ? [] : navSplit.visible.map((entry) => entry.item);
+  // Keep the full wordmark at roomy desktop widths; on smaller screens
+  // retain the icon and all existing network, account and navigation controls.
+  const showBrandWordmark = width >= 1180;
   // Native centering (services/header-nav.ts navCenteringLeftWidth): measured
   // widths of the actions cluster and the nav items; the logo side is padded
   // to the cluster's width whenever the row can afford it, so the nav shares
@@ -227,7 +231,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
     containerWidth: Math.min(width, 1280) - 40,
     clusterWidth,
     navWidth: navContentWidth,
-    logoWidth: 41,
+    logoWidth: showBrandWordmark ? 154 : 41,
   });
   // Secondary destinations, including Payroll, live in the account menu.
   const accountMenuNavItems = menuActive ? navItems.filter((item) => item.menuOnly) : [];
@@ -512,10 +516,16 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
           // nw-keep(measured-or-inset): the logo side mirrors the MEASURED actions-cluster width so the nav is on the page axis (see navCenteringLeftWidth)
           style={Platform.OS !== 'web' && navLeftWidth !== undefined ? { width: navLeftWidth } : undefined}
         >
-          <Pressable className="interaction-feedback h-[41px] w-[41px] shrink-0 flex-row items-center justify-center rounded-control" onPress={() => navigateTo('/')}>
-            <Logo width={35} height={35} variant={colorScheme === 'dark' ? 'white' : 'black'} />
+          <Pressable accessibilityRole="button" accessibilityLabel={`${TORNADO_BRAND.name} home`} className={`interaction-feedback h-[41px] shrink-0 flex-row items-center rounded-control ${showBrandWordmark ? 'w-[154px] gap-[9px]' : 'w-[41px] justify-center'}`} onPress={() => navigateTo('/')}>
+            <TornadoBrandMark size={39} />
+            {showBrandWordmark && (
+              <View className="shrink-0">
+                <Text className="font-pp-sans-semi-bold text-[15px] leading-[18px] tracking-[1px] text-text dark:text-[#44F1A6]">TORNADO</Text>
+                <Text className="font-pp-sans-medium text-[11px] leading-[15px] tracking-[3px] text-text">PRIVACY</Text>
+              </View>
+            )}
             {ACTIVE_APP_ENVIRONMENT === 'staging' && (
-              <View pointerEvents="none" className="absolute bottom-[-7px] left-[-5px] right-[-5px] items-center">
+              <View pointerEvents="none" className="absolute bottom-[-7px] left-[-5px] w-[51px] items-center">
                 <TestnetLabel label={STAGING_MAINNET_OPT_IN ? 'STAGING' : 'TESTNET'} />
               </View>
             )}

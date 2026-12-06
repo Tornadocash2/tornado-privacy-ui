@@ -88,12 +88,12 @@ describe('root class management', () => {
     const el={className:'pp-v2 pp-v4 dark keep-me'};
     applyRootThemeClasses(el,'light'); expect(el.className).toBe('keep-me');
     applyRootThemeClasses(el,'dark'); applyRootThemeClasses(el,'dark'); expect(el.className).toBe('keep-me dark');
-    const fixture=THEME_PRECEDENCE_FIXTURES[0];
+    const fixture=THEME_PRECEDENCE_FIXTURES[2];
     expect(runBootstrap(fixture,'pp-v1 dark keep-me').documentElement.className).toBe('keep-me');
   });
   test('bootstrap works without storage or matchMedia', () => {
     const documentElement={className:''};
     new Function('window','document',THEME_BOOTSTRAP_SCRIPT)({location:{search:''}},{documentElement});
-    expect(documentElement.className).toBe('');
+    expect(documentElement.className).toBe('dark');
   });
 });

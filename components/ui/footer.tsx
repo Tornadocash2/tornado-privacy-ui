@@ -9,6 +9,7 @@ import { AttributionLink } from './attribution-link';
 import { NewsletterModal } from '@/components/newsletter-modal';
 import { footerLinks } from '@/config/footer-links';
 import { SITE_BUILDER } from '@/config/site-urls';
+import { TORNADO_BRAND } from '@/config/tornado-brand';
 import { PAGE_CONTENT_MAX_WIDTH } from '@/services/page-layout';
 export { footerLinks, type FooterLink } from '@/config/footer-links';
 
@@ -37,7 +38,7 @@ export function Footer() {
       {/* nw-keep(third-party-style-api): expo-image takes the brand mark's intrinsic aspect ratio through its style prop. */}
       <Image source={logo} accessibilityLabel="" accessible={false} contentFit="contain" style={{ width: 22, height: 23 }} />
       <Text className="font-pp-sans text-[14px] leading-[20px] text-text-secondary">
-        {compact ? 'Built by ' : 'Privacy Pools is built by '}<AttributionLink href={SITE_BUILDER.url}>{SITE_BUILDER.name}</AttributionLink>
+        {'Upstream software: '}<AttributionLink href={SITE_BUILDER.url}>{SITE_BUILDER.name}</AttributionLink>
       </Text>
     </View>
   );
@@ -47,7 +48,7 @@ export function Footer() {
         const link = footerLinks.find(item => item.label === (label === 'GitHub' ? 'Github' : label));
         if (!link) return null;
         return <Link key={label} href={link.href as Href} asChild>
-          <Pressable accessibilityRole="link" accessibilityLabel={label} className="interaction-surface menu-option-focus h-[34px] w-[34px] items-center justify-center rounded-control max-[839px]:h-[44px] max-[839px]:w-[44px] native:h-[44px] native:w-[44px]">
+          <Pressable accessibilityRole="link" accessibilityLabel={`Upstream 0xbow ${label}`} className="interaction-surface menu-option-focus h-[34px] w-[34px] items-center justify-center rounded-control max-[839px]:h-[44px] max-[839px]:w-[44px] native:h-[44px] native:w-[44px]">
             <Svg aria-hidden width={19} height={19} viewBox="0 0 24 24">
               <Path d={path} fill={Colors[colorScheme].textSecondary} />
             </Svg>
@@ -58,16 +59,23 @@ export function Footer() {
   );
 
   return (
-    <View role="contentinfo" testID="site-footer" className="mx-auto mt-[32px] w-full gap-[4px] border-t border-border pb-[20px] pt-[16px] min-[840px]:flex-row min-[840px]:items-center min-[840px]:justify-between"
+    <View role="contentinfo" testID="site-footer" className="mx-auto mt-[32px] w-full gap-[16px] border-t border-border pb-[20px] pt-[16px]"
       // nw-keep(measured-or-inset): align the footer with the shared page and navigation band.
       style={{ maxWidth: PAGE_CONTENT_MAX_WIDTH }}>
+      <View className="gap-[6px]">
+        <Text className="font-pp-sans-semi-bold text-[16px] text-text dark:text-[#44F1A6]">{TORNADO_BRAND.name}</Text>
+        <Text className="font-pp-sans text-[13px] leading-[19px] text-text-secondary">{TORNADO_BRAND.attribution}</Text>
+        <AttributionLink href={TORNADO_BRAND.repositoryUrl}>Tornado Privacy development repository</AttributionLink>
+        <Text className="font-pp-sans text-[13px] leading-[19px] text-text-secondary">{TORNADO_BRAND.upstreamNotice}</Text>
+      </View>
+      <View className="w-full flex-col gap-[4px] min-[840px]:flex-row min-[840px]:flex-wrap min-[840px]:items-center min-[840px]:justify-between">
       {compact ? (
         <View className="flex-row flex-wrap items-center justify-between">
           {attribution}
           {socials}
         </View>
       ) : attribution}
-      <View accessibilityLabel="Footer links" className={compact ? 'flex-row flex-wrap items-center justify-between gap-x-[4px] min-[540px]:justify-start min-[540px]:gap-x-[20px]' : 'flex-row items-center gap-x-[16px]'}>
+      <View accessibilityLabel="Upstream documentation and policy links" className={compact ? 'flex-row flex-wrap items-center justify-between gap-x-[4px] min-[540px]:justify-start min-[540px]:gap-x-[20px]' : 'flex-row items-center gap-x-[16px]'}>
         {utilityLinks.map(link => link.action === 'newsletter' ? (
           <Pressable key={link.label} accessibilityRole="button" onPress={() => setNewsletterOpen(true)} className="interaction-focus min-h-[32px] justify-center max-[839px]:min-h-[44px] native:min-h-[44px]">
             <Text className={linkText}>{link.label}</Text>
@@ -79,6 +87,7 @@ export function Footer() {
         ))}
       </View>
       {!compact && socials}
+      </View>
       <NewsletterModal visible={newsletterOpen} onClose={() => setNewsletterOpen(false)} />
     </View>
   );

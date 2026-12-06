@@ -21,11 +21,7 @@ export const THEME_BOOTSTRAP_SCRIPT = `(function () {
       } catch (e) {}
     }
     if (scheme === null) {
-      scheme =
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light';
+      scheme = 'dark';
     }
     var root = document.documentElement;
     var kept = root.className.split(/\\s+/).filter(function (c) {
