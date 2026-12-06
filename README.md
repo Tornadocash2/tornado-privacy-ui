@@ -1,72 +1,17 @@
-# Privacy Pools V2 Website
+# Tornado Privacy
 
-Expo / React Native Web app for Privacy Pools V2, exported as a static SPA
-for Vercel.
+Independent development preview based on the upstream Privacy Pools V2 software by [0xbow](https://0xbow.io). This is not an official 0xbow or Tornado Cash application or an approved financial product.
 
-## Prerequisites
+## Documentation
 
-- Bun
-- A Sepolia wallet for testnet flows
+- [Project overview](docs/branding/project-overview.md)
+- [Visual preview and branding](docs/branding/README.md)
+- [Development guide](docs/branding/development-guide.md)
+- [User safety and support](docs/branding/user-safety-and-support.md)
+- [Preserved upstream README](docs/branding/upstream-readme.md)
 
-## Setup
+## Attribution and license
 
-Copy the environment template and fill in the required ASP URL:
+Original upstream project: Privacy Pools V2 by 0xbow. See the unchanged [LICENSE.md](LICENSE.md): CC BY-NC 4.0 prohibits commercial use without explicit permission. Third-party assets and marks remain subject to their respective rights.
 
-```bash
-cp .env.example .env
-bun install
-```
-
-`EXPO_PUBLIC_ASP_URL` is required; the app throws at startup without it.
-`EXPO_PUBLIC_ALCHEMY_KEY` is optional, otherwise public RPC URLs are used.
-Advanced Sepolia contract overrides are available through the
-`EXPO_PUBLIC_SEPOLIA_*` variables documented in `.env.example`.
-
-## Develop
-
-Start Expo web:
-
-```bash
-bun run web
-```
-
-The `preweb` hook builds the proving workers before Expo starts. Use
-`bun run start` if you want the generic Expo dev menu instead.
-
-## Quality Gates
-
-```bash
-bun run lint
-bun run typecheck
-bun run test
-bun run test:sui
-```
-
-## Build And Deploy
-
-Production export matches the Vercel build command:
-
-```bash
-bun run build:web
-```
-
-The static output is written to `dist/`. Vercel deploys pushes to `main` to
-production.
-
-## Architecture Pointers
-
-- `app/` contains expo-router routes.
-- `components/` contains the modal providers and main money-flow UI.
-- `services/` contains SDK orchestration, local stores, codecs, and API clients.
-- `config/` contains chain, token, relayer, and environment configuration.
-- `public/artifacts/` serves Groth16 circuit artifacts same-origin for proving.
-- `vendor/` contains the vendored Privacy Pools V2 SDK tarball used by Vercel.
-
-For deployment source-of-truth and local SDK divergence, read `CLAUDE.md`,
-`SDK_PATCHES.md`, and `SDK_CUSTOM_CHANGES.md`.
-
-## Docs
-
-- `CLAUDE.md` has the current repo-specific operating notes.
-- `AGENTS.md` has agent hygiene rules for this repo.
-- `docs/` contains supporting design and integration notes.
+This development preview is not authorized for production use. Do not connect real wallets, send funds, or sign transactions.

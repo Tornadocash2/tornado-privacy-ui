@@ -1,4 +1,5 @@
 import { COMPACT_HERO_TYPE, LANDING_HERO } from '@/config/landing-hero';
+import { TORNADO_BRAND } from '@/config/tornado-brand';
 import { useEffect, useRef, useState } from 'react';
 import { Platform, Text } from 'react-native';
 
@@ -120,6 +121,7 @@ export function HeroHeading({ wide, active }: { wide: boolean; active: boolean }
       .hero-line { display:block; overflow:hidden; }
       .hero-line-content { display:block; }
       .hero-words { display:grid; overflow:hidden; }
+      :root.dark .hero-words { color: ${TORNADO_BRAND.accent}; }
       .hero-word { grid-area:1 / 1; white-space:nowrap; }
       .hero-letter { display:inline-block; opacity:0; transform:translateY(${WORDS.enterOffset}); }
       .hero-word[data-previous="true"] .hero-letter { opacity:0; transform:translateY(${WORDS.exitOffset}); transition:transform ${TIMING.exit}ms ${WORDS.exitEasing}, opacity ${TIMING.exit}ms ${WORDS.exitEasing}; }

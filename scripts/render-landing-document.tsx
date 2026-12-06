@@ -2,7 +2,7 @@
 // Reuse the public document’s heading and description for the first paint.
 import React from 'react';
 import { COMPACT_HERO_TYPE } from '../config/landing-hero';
-import { BLACK_LOGO_PATH } from '../config/logo-path';
+import { TORNADO_BRAND } from '../config/tornado-brand';
 import { SkulletBox, SkeletonTheme } from '../components/ui/skullet-box.web';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -15,9 +15,10 @@ import { META } from './social-meta-tags.mjs';
 
 function LandingDocument() {
   return <main id="landing-document">
+    <div className="boot-brand-label"><svg viewBox="0 0 39.9 39.9" aria-hidden="true"><path d={TORNADO_BRAND.markPath} fill={TORNADO_BRAND.accent} /></svg><span>{TORNADO_BRAND.previewLabel}</span></div>
     <h1>{LANDING.hero.prefix} <span>{LANDING.hero.phrases[0]}</span></h1>
     <p><span>{LANDING.hero.sentences[0]}</span>{' '}{LANDING.hero.sentences[1]}{'\n'}{LANDING.hero.sentences[2]}</p>
-    <svg className="boot-brand" viewBox="0 0 312 312" aria-hidden="true"><path d={BLACK_LOGO_PATH} fill="currentColor" /></svg>
+    <div className="boot-brand" aria-hidden="true"><svg viewBox="0 0 39.9 39.9"><path d={TORNADO_BRAND.markPath} fill={TORNADO_BRAND.accent} /></svg><div className="boot-wordmark"><strong>TORNADO</strong><small>PRIVACY</small></div></div>
     <div className="boot-card" role="status" aria-label="Loading actions">
       <SkeletonTheme mode="system"><div className="boot-fields" aria-hidden="true">
         <SkulletBox width="100%" height={38} radius={8} />
@@ -64,8 +65,12 @@ function LandingDocument() {
       <a href="/?action=shield">Start shielding</a>
     </section>
     <footer>
-      <p>Privacy Pools is built by <a href={LANDING.builder.url}>{LANDING.builder.name}</a></p>
-      <nav aria-label="Footer">{footerLinks.filter(link => link.href && link.label !== 'Support').map(link =>
+      <h2>{TORNADO_BRAND.name}</h2>
+      <p>{TORNADO_BRAND.attribution}</p>
+      <p><a href={TORNADO_BRAND.repositoryUrl}>Tornado Privacy development repository</a></p>
+      <p>Upstream software: <a href={LANDING.builder.url}>{LANDING.builder.name}</a></p>
+      <p>{TORNADO_BRAND.upstreamNotice}</p>
+      <nav aria-label="Upstream documentation and policy links">{footerLinks.filter(link => link.href && link.label !== 'Support').map(link =>
         <p key={link.label}><a href={link.href}>{link.label === 'Github' ? 'GitHub' : link.label === 'Privacy' ? 'Privacy policy' : link.label}</a></p>,
       )}</nav>
     </footer>
@@ -92,10 +97,26 @@ const graph = {
 const head = `<style>
 #landing-document { box-sizing: border-box; width: 100%; overflow-y: auto; padding: 32px max(24px, calc((100% - 800px) / 2)); font: 18px/1.6 var(--pp-font-regular); color: #171717; background: white; }
 #landing-document h1, #landing-document h2 { line-height: 1.2; white-space: pre-line; }
+#landing-document .boot-brand-label { display: flex; align-items: center; gap: 10px; font: 500 13px/18px var(--pp-font-medium); margin-bottom: 18px; }
+#landing-document .boot-brand-label svg { flex-shrink: 0; width: 36px; height: 36px; }
+@media (min-width: 1024px) { #landing-document .boot-brand-label svg { width: 44px; height: 44px; } }
+[data-landing-hero] #landing-document .boot-brand-label { color: var(--pp-text); }
+:root.dark [data-landing-hero] #landing-document .boot-brand-label, :root.dark[data-landing-hero] #landing-document .boot-brand-label { color: ${TORNADO_BRAND.accent}; }
+:root.dark[data-landing-hero] #landing-document h1 span { color: ${TORNADO_BRAND.accent}; }
+@media (max-width: 540px) { [data-landing-hero] #landing-document .boot-brand-label { padding-left: 8px; margin-bottom: 12px; } }
+@media (min-width: 1024px) { [data-landing-hero] #landing-document .boot-brand-label { margin-bottom: 24px; } }
 #landing-document section { margin-block: 32px; }
 #landing-document a { color: inherit; text-decoration: underline; }
 #landing-document :is(.boot-card,.boot-brand) { display: none; }
-[data-landing-hero] #landing-document .boot-brand { display: block; position: absolute; top: 16px; left: max(19px, calc((100vw - 1280px)/2 + 23px)); width: 35px; height: 35px; }
+[data-landing-hero] #landing-document .boot-brand { display: flex; align-items: center; gap: 9px; position: absolute; top: 14px; left: max(19px, calc((100vw - 1280px)/2 + 20px)); height: 39px; }
+#landing-document .boot-brand > svg { width: 39px; height: 39px; }
+#landing-document .boot-wordmark { display: none; }
+@media (min-width: 1180px) {
+  #landing-document .boot-wordmark { display: flex; flex-direction: column; line-height: 18px; }
+  #landing-document .boot-wordmark strong { font-size: 15px; letter-spacing: 1px; }
+  #landing-document .boot-wordmark small { font-size: 11px; line-height: 15px; letter-spacing: 3px; }
+  :root.dark #landing-document .boot-wordmark strong { color: ${TORNADO_BRAND.accent}; }
+}
 [data-landing-hero] #landing-document .boot-card { display: block; box-sizing: border-box; width: min(540px, calc(100vw - 40px)); margin: 22px auto; padding: 16px; border: 1px solid var(--pp-border); border-radius: 16px; background: var(--pp-card-background); }
 .boot-fields { display: grid; gap: 12px; grid-template-rows: 38px 1.2fr 1fr 38px; min-height: 524px; }
 .boot-field { display: grid; align-content: center; gap: 16px; padding: 16px; background: var(--pp-background-secondary); border-radius: var(--pp-radius-inner); }

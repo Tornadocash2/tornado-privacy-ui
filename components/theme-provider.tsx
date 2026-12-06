@@ -13,11 +13,11 @@ type ThemeContextType = {
 };
 
 const ThemeContext = createContext<ThemeContextType>({
-  colorScheme: 'light',
+  colorScheme: 'dark',
   toggleColorScheme: () => {},
 });
 
-// Precedence (`?color` → storage → system; URL overrides are web-only and
+// Precedence (`?color` → storage → dark default; URL overrides are web-only and
 // persist under the same key the toggle uses) lives in
 // services/theme-precedence.ts — shared with the +html.tsx pre-paint
 // bootstrap.

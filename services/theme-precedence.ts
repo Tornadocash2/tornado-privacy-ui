@@ -1,4 +1,4 @@
-/** Color scheme precedence: URL → saved preference → system. */
+/** Color scheme precedence: URL → saved preference → Tornado dark default. */
 import type { ColorScheme } from '@/constants/theme-data';
 export const THEME_PREFERENCE_KEY = 'ppv2_theme_preference';
 
@@ -9,7 +9,7 @@ export interface ThemePrecedenceEnv {
   getItem(key: string): string | null;
   /** Storage write — MAY THROW; falls back gracefully. */
   setItem(key: string, value: string): void;
-  /** OS-level scheme at resolution time. */
+  /** Retained for caller compatibility; the brand default is dark. */
   systemDark: boolean;
 }
 
@@ -37,5 +37,5 @@ export function resolveColorScheme(env: ThemePrecedenceEnv): ColorScheme {
     stored = null;
   }
   if (stored) return stored;
-  return env.systemDark ? 'dark' : 'light';
+  return 'dark';
 }

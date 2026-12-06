@@ -4,6 +4,7 @@ import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { AppIcon } from '@/components/ui/app-icon';
 import { useTabBarClearance } from '@/hooks/use-tab-bar-clearance';
 import { LANDING_HERO } from '@/config/landing-hero';
+import { TORNADO_BRAND } from '@/config/tornado-brand';
 import { LayoutTransition } from './layout-transition';
 import { showBottomNav } from '@/services/header-nav';
 import { actionHubFitScale, actionHubScaledHeight } from '@/services/action-hub-fit';
@@ -19,6 +20,7 @@ import { usePoolSession } from '@/hooks/use-pool-session';
 import { Colors } from '@/constants/theme';
 import { useTheme } from '@/components/theme-provider';
 import { Header } from '@/components/ui/header';
+import { TornadoBrandMark } from '@/components/ui/tornado-brand-mark';
 import { Footer } from '@/components/ui/footer';
 
 import { HeroHeading } from '@/components/home/hero-heading';
@@ -454,6 +456,12 @@ export function HomeScreen() {
               className={landingWide ? 'gap-[24px] py-[20px]' : 'items-start gap-[12px] min-[541px]:gap-[18px] pt-[12px] pb-[4px] pl-[8px] min-[541px]:pl-0'}
               onLayout={Platform.OS === 'web' ? undefined : (e) => setHeroHeight(e.nativeEvent.layout.height)}
             >
+              <View className="flex-row items-center gap-[10px]">
+                <TornadoBrandMark size={landingWide ? 44 : 36} />
+                <Text className="flex-1 font-pp-sans-medium text-[13px] text-text dark:text-[#44F1A6]" testID="tornado-brand-label">
+                  {TORNADO_BRAND.previewLabel}
+                </Text>
+              </View>
               <HeroHeading wide={landingWide} active={focused && !hideHero} />
               <Text className={`landing-entrance-description max-w-[440px] text-text-secondary font-pp-sans ${landingWide ? 'text-[18px] leading-[28px]' : 'text-[16px] leading-[24px]'}`}>
                 {viewportWidth < 375 ? LANDING_HERO.sentences.join('\n') : LANDING_HERO.body}
@@ -521,12 +529,23 @@ export function HomeScreen() {
         {hasAccount && (
           <View
             testID="home-personal-cards"
-            className={splitMounted ? 'flex-1 min-w-0' : 'w-full mt-[24px]'}
+            className={splitMounted ? 'flex-1 min-w-0' : 'w-full mt-[28px] min-[768px]:mt-[32px]'}
             onLayout={(e) => e.nativeEvent.layout.width > 0 && setPanelWidth(e.nativeEvent.layout.width)}
             // nw-keep(measured-or-inset): fixed gutter between the cards and action column
             style={splitMounted ? { marginRight: SPLIT_GAP } : undefined}
           >
-            {showAccountCards && <MyPoolsSections />}
+            {showAccountCards && (
+              <>
+                <View className="mb-[20px] min-[768px]:mb-[24px] flex-row items-center gap-[12px] rounded-card border border-border bg-card-background px-[16px] py-[16px] min-[768px]:px-[20px]">
+                  <TornadoBrandMark size={40} />
+                  <View className="flex-1">
+                    <Text role="heading" aria-level={2} className="font-pp-sans-medium text-[24px] leading-[30px] text-text">Account overview</Text>
+                    <Text className="mt-[4px] font-pp-sans text-[13px] leading-[19px] text-text-secondary">{TORNADO_BRAND.previewLabel}</Text>
+                  </View>
+                </View>
+                <MyPoolsSections />
+              </>
+            )}
           </View>
         )}
         {landingHero && (
